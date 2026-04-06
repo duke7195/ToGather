@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToGather — Stay close to the people who matter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #F7F2EC;
+      --linen: #EFE8DC;
+      --sand: #E0D4C0;
+      --clay: #C4A882;
+      --terracotta: #B87355;
+      --warm-dark: #3D2B1F;
+      --mid: #7A6050;
+      --muted: #A08878;
+      --sage: #8A9E88;
+      --sage-light: #D4E0D2;
+      --blush: #E8D0CC;
+      --white: #FDFAF7;
+
+      --font-display: 'Lora', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--warm-dark);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 3rem;
+      background: rgba(247, 242, 236, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(196, 168, 130, 0.2);
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .navbar {
+      background: --sand;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--warm-dark);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span {
+      color: var(--terracotta);
+    }
+
+    /* 
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    } */
+
+    /* .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--mid);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }*/
+
+    .nav-links a:hover {
+      color: var(--sand);
+    }
+
+    .nav-links {
+      display: flex;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      position: absolute;
+      left: 165px
+    }
+
+    .nav-item {
+      display: inline-flex;
+      gap: 2.5rem;
+      padding: 0.55rem 1.4rem;
+      margin-left: 5px;
+      background: var(--terracotta);
+      color: var(--white);
+      border: none;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .nav-item a {
+      color: var(--warm-dark);
+    }
+    
+    .dropdown-toggle .bar {
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    transition: o.3s ease-in-out;
+    background-color: var(--sage);
+    }
+
+
+    .dropdown-menu {
+      display: grid;
+      grid-template-columns: auto;
+      width: 100%;
+      position: absolute;
+      top: -1000px;
+      opacity: 0;
+      transition: all 0.5s ease-in;
+      height: 50vh;
+    }
+/*
+    .dropdown-menu.active {
+      
+    }
+*/
+    .dropdown-item {
+      color:white;
+    }
+
+    /* .nav-links a:hover {
+      background: var(--clay);
+      transform: translateY(-1px);
+    } */
+
+    /*.nav-dropdown {}
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 3rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-bg-circle-1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(184, 115, 85, 0.1) 0%, transparent 70%);
+      top: -100px;
+      right: -150px;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .hero-bg-circle-2 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(138, 158, 136, 0.12) 0%, transparent 70%);
+      bottom: 50px;
+      left: -80px;
+      animation: float 10s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      background: rgba(184, 115, 85, 0.1);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--terracotta);
+      border-radius: 50%;
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--warm-dark);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.35s forwards;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--mid);
+      line-height: 1.8;
+      max-width: 460px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.5s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.65s forwards;
+    }
+
+    .btn-primary {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.8rem 2rem;
+      background: var(--terracotta);
+      color: var(--white);
+      border: none;
+      border-radius: 100px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--warm-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--mid);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .btn-ghost:hover {
+      color: var(--warm-dark);
+    }
+
+    .btn-ghost-arrow {
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+    }
+
+    .btn-ghost:hover .btn-ghost-arrow {
+      transform: translateX(4px);
+    }
+
+    /* ── HERO VISUAL ── */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      animation: fadeIn 1s 0.5s forwards;
+    }
+
+    .phone-frame {
+      width: 260px;
+      background: var(--white);
+      border-radius: 36px;
+      border: 1px solid var(--sand);
+      padding: 1.5rem 1.25rem;
+      box-shadow: 0 30px 80px rgba(61, 43, 31, 0.12), 0 8px 20px rgba(61, 43, 31, 0.06);
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 80px;
+      height: 8px;
+      background: var(--sand);
+      border-radius: 100px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .phone-greeting {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--warm-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .phone-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .nudge-card {
+      background: var(--linen);
+      border-radius: 16px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.75rem;
+      border: 1px solid var(--sand);
+      animation: cardPulse 4s ease-in-out infinite;
+    }
+
+    .nudge-card:nth-child(2) {
+      animation-delay: 1.5s;
+    }
+
+    .nudge-card:nth-child(3) {
+      animation-delay: 3s;
+    }
+
+    @keyframes cardPulse {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      50% {
+        transform: translateX(2px);
+      }
+    }
+
+    .nudge-dot-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 0.4rem;
+    }
+
+    .nudge-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .nudge-name {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--warm-dark);
+    }
+
+    .nudge-time {
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    .nudge-msg {
+      font-size: 0.7rem;
+      color: var(--mid);
+      line-height: 1.5;
+    }
+
+    .phone-bottom-bar {
+      display: flex;
+      justify-content: space-around;
+      padding-top: 1rem;
+      border-top: 1px solid var(--sand);
+      margin-top: 0.5rem;
+    }
+
+    .bottom-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--linen);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    .bottom-icon.active {
+      background: var(--terracotta);
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 6rem 3rem;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 1rem;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--warm-dark);
+      margin-bottom: 1rem;
+    }
+
+    .section-heading em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .section-intro {
+      font-size: 1rem;
+      color: var(--mid);
+      max-width: 540px;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how-section {
+      background: var(--linen);
+    }
+
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      margin-top: 4rem;
+    }
+
+    .how-step {
+      position: relative;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s, transform 0.7s;
+    }
+
+    .how-step.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .how-step:nth-child(2) {
+      transition-delay: 0.15s;
+    }
+
+    .how-step:nth-child(3) {
+      transition-delay: 0.3s;
+    }
+
+    .how-step-num {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 400;
+      color: var(--sand);
+      line-height: 1;
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .how-step-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--white);
+      border-radius: 16px;
+      border: 1px solid var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .how-step h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--warm-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .how-step p {
+      font-size: 0.9rem;
+      color: var(--mid);
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    .how-connector {
+      position: absolute;
+      top: 26px;
+      right: -1.25rem;
+      width: 2.5rem;
+      height: 1px;
+      background: var(--sand);
+      display: none;
+    }
+
+    /* ── FEATURES ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--sand);
+      border-radius: 20px;
+      padding: 1.75rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s, transform 0.6s, box-shadow 0.25s;
+    }
+
+    .feature-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .feature-card:nth-child(2) {
+      transition-delay: 0.1s;
+    }
+
+    .feature-card:nth-child(3) {
+      transition-delay: 0.2s;
+    }
+
+    .feature-card:nth-child(4) {
+      transition-delay: 0.1s;
+    }
+
+    .feature-card:nth-child(5) {
+      transition-delay: 0.2s;
+    }
+
+    .feature-card:nth-child(6) {
+      transition-delay: 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(61, 43, 31, 0.08);
+    }
+
+    .feature-card.visible:hover {
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .feature-card h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--warm-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      font-size: 0.875rem;
+      color: var(--mid);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ── QUOTE BREAK ── */
+    .quote-section {
+      background: var(--warm-dark);
+      text-align: center;
+      padding: 5rem 3rem;
+    }
+
+    .quote-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--linen);
+      max-width: 700px;
+      margin: 0 auto 1rem;
+      line-height: 1.5;
+    }
+
+    .quote-attr {
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--linen);
+      border-top: 1px solid var(--sand);
+      padding: 2.5rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--warm-dark);
+    }
+
+    .footer-logo span {
+      color: var(--terracotta);
+    }
+
+    .footer-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 7rem 1.5rem 4rem;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+
+      section {
+        padding: 4rem 1.5rem;
+      }
+
+      .how-steps {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-logo">To<span>Gather</span></div>
+    <ul class="nav-links">
+      <li class="nav-item"><a href="#how">How it works</a></li>
+      <li class="nav-item"><a href="#features">Features</a></li>
+      <li class="nav-item"><a href="#">Join the waitlist</a></li>
+    </ul>
+    <div class="dropdown-toggle">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+    <ul class="dropdown-menu">
+      <li class="dropdown-item"><a href="#">Profile</a></li>
+      <li class="dropdown-item"><a href="/UserGroups.html">My groups</a></li>
+      <li class="dropdown-item"><a href="#">Notifications/Invites</a></li>
+      <li class="dropdown-item"><a href="#">Settings</a></li>
+      <li class="dropdown-item"><a href="#">Privacy and Security</a><br></br></li>
+      <li class="dropdown-item"><a href="#">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-circle hero-bg-circle-1"></div>
+    <div class="hero-bg-circle hero-bg-circle-2"></div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-eyebrow">
+          <div class="hero-eyebrow-dot"></div>
+          For friends &amp; family
+        </div>
+        <h1 class="hero-headline">
+          Life moves fast.<br>
+          <em>The people you love</em><br>
+          shouldn't get lost in it.
+        </h1>
+        <p class="hero-sub">
+          ToGather is a gentle companion that helps you stay meaningfully connected with the people who matter most —
+          without the pressure, the noise, or the guilt.
+        </p>
+        <div class="hero-actions">
+          <a href="#" class="btn-primary">Join the waitlist</a>
+          <a href="#how" class="btn-ghost">See how it works <span class="btn-ghost-arrow">→</span></a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-greeting">Good morning, Alex.</div>
+          <div class="phone-sub">A few people could use a hello today.</div>
+
+          <div class="nudge-card">
+            <div class="nudge-dot-row">
+              <div class="nudge-dot" style="background:#F0D9C8; color:#8B5A3A;">M</div>
+              <div class="nudge-name">Mum</div>
+              <div class="nudge-time">3 weeks ago</div>
+            </div>
+            <div class="nudge-msg">Her birthday is coming up in 5 days — want to plan something?</div>
+          </div>
+
+          <div class="nudge-card">
+            <div class="nudge-dot-row">
+              <div class="nudge-dot" style="background:#D4E0D2; color:#3A6B44;">J</div>
+              <div class="nudge-name">Jake</div>
+              <div class="nudge-time">6 weeks ago</div>
+            </div>
+            <div class="nudge-msg">It's been a little while since you two caught up.</div>
+          </div>
+
+          <div class="nudge-card">
+            <div class="nudge-dot-row">
+              <div class="nudge-dot" style="background:#E8D0CC; color:#7A3A55;">S</div>
+              <div class="nudge-name">Sarah</div>
+              <div class="nudge-time">1 month ago</div>
+            </div>
+            <div class="nudge-msg">The old college crew hasn't gathered in a while.</div>
+          </div>
+
+          <div class="phone-bottom-bar">
+            <div class="bottom-icon active">⌂</div>
+            <div class="bottom-icon">◎</div>
+            <div class="bottom-icon">♡</div>
+            <div class="bottom-icon">⊙</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE BREAK -->
+  <div class="quote-section">
+    <p class="quote-text">"The most precious thing we have is time — and who we choose to spend it with."</p>
+    <p class="quote-attr">The idea behind ToGather</p>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section" id="how">
+    <div class="section-inner">
+      <span class="section-tag">How it works</span>
+      <h2 class="section-heading">Staying close has never<br>felt so <em>effortless</em></h2>
+      <p class="section-intro">ToGather works quietly in the background — learning the rhythms of your relationships and
+        nudging you at just the right moment.</p>
+
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="how-step-num">01</div>
+          <div class="how-step-icon">🌿</div>
+          <h3>Build your circles</h3>
+          <p>Gather the people you love into warm, private groups — family, close friends, old school mates. No feeds,
+            no followers, just the people who matter.</p>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">02</div>
+          <div class="how-step-icon">✦</div>
+          <h3>ToGather learns &amp; listens</h3>
+          <p>Over time, ToGather gently learns the natural rhythm of each relationship — and notices when things go
+            quiet a little too long.</p>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">03</div>
+          <div class="how-step-icon">☀︎</div>
+          <h3>A gentle nudge, just in time</h3>
+          <p>When the moment feels right, ToGather whispers a reminder — warm, never pushy — so you can reach out before
+            life gets in the way again.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="section-inner">
+      <span class="section-tag">Features</span>
+      <h2 class="section-heading">Everything you need to<br><em>stay close</em></h2>
+      <p class="section-intro">Thoughtfully designed features that keep connection feeling natural — never like a chore.
+      </p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#F5EFE6;">🫂</div>
+          <h3>Private circles</h3>
+          <p>Create intimate groups for family, close friends, or anyone you want to stay close to. Your space, your
+            people — completely private.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#E8F0E9;">🔔</div>
+          <h3>Gentle nudges</h3>
+          <p>Soft, thoughtful reminders that feel like a friend tapping your shoulder — never a cold alert telling you
+            what you forgot to do.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#F2E8ED;">📅</div>
+          <h3>Easy scheduling</h3>
+          <p>Find a time that works for everyone without the endless back-and-forth. One simple question: who's free
+            this weekend?</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#EAF3DE;">📸</div>
+          <h3>Memory wall</h3>
+          <p>A shared space to collect moments — photos, voice notes, little things worth remembering. Your group's
+            living scrapbook.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#FAEEDA;">✨</div>
+          <h3>Activity ideas</h3>
+          <p>Stuck on what to do together? ToGather suggests ideas based on your group, your location, and what you all
+            love.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#E8EEF5;">🌡</div>
+          <h3>Circle health</h3>
+          <p>A gentle, private pulse check on how connected your circles are feeling — so no one quietly drifts away
+            unnoticed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">To<span>Gather</span></div>
+    <div class="footer-note">Made with care, for the people you love.</div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.how-step, .feature-card').forEach(el => observer.observe(el));
+  </script>
+</body>
+
+</html>

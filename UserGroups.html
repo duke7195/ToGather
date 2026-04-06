@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToGather — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #F7F2EC;
+      --linen: #EFE8DC;
+      --sand: #E0D4C0;
+      --clay: #C4A882;
+      --terracotta: #B87355;
+      --warm-dark: #3D2B1F;
+      --mid: #7A6050;
+      --muted: #A08878;
+      --white: #FDFAF7;
+      --font-display: 'Lora', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html,
+    body {
+      height: 100%;
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--warm-dark);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .app {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 272px;
+      flex-shrink: 0;
+      background: var(--linen);
+      border-right: 1px solid var(--sand);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      padding: 1.4rem 1.2rem 1rem;
+      border-bottom: 1px solid var(--sand);
+    }
+
+    .sidebar-logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--warm-dark);
+      margin-bottom: 1rem;
+    }
+
+    .sidebar-logo span {
+      color: var(--terracotta);
+    }
+
+    .user-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .user-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--warm-dark);
+    }
+
+    .user-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .settings-btn {
+      margin-left: auto;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 1rem;
+      padding: 3px 5px;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .settings-btn:hover {
+      color: var(--warm-dark);
+      background: var(--sand);
+    }
+
+    .section-label {
+      font-size: 0.67rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 1rem 1.2rem 0.4rem;
+    }
+
+    .groups-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.2rem 0.6rem;
+    }
+
+    .groups-list::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .groups-list::-webkit-scrollbar-thumb {
+      background: var(--sand);
+      border-radius: 3px;
+    }
+
+    .group-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.6rem 0.6rem;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-bottom: 2px;
+      position: relative;
+    }
+
+    .group-item:hover {
+      background: var(--sand);
+    }
+
+    .group-item.active {
+      background: var(--white);
+      box-shadow: 0 1px 4px rgba(61, 43, 31, 0.07);
+    }
+
+    .group-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .group-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .group-name-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .group-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--warm-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .group-name-input {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--warm-dark);
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px solid var(--terracotta);
+      outline: none;
+      width: 100%;
+      padding: 0;
+    }
+
+    .rename-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.72rem;
+      padding: 2px 4px;
+      border-radius: 4px;
+      opacity: 0;
+      transition: opacity 0.15s, color 0.15s;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .group-item:hover .rename-btn,
+    .group-item.active .rename-btn {
+      opacity: 1;
+    }
+
+    .rename-btn:hover {
+      color: var(--terracotta);
+    }
+
+    .add-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.6rem 1.2rem;
+      margin: 0.4rem 0.6rem 1rem;
+      border-radius: 11px;
+      border: 1px dashed var(--clay);
+      background: transparent;
+      cursor: pointer;
+      color: var(--mid);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      transition: background 0.15s, color 0.15s;
+      width: calc(100% - 1.2rem);
+    }
+
+    .add-btn:hover {
+      background: var(--sand);
+      color: var(--warm-dark);
+    }
+
+    .add-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--mid);
+    }
+
+    /* MAIN */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    /* GROUP HEADER */
+    .group-header {
+      padding: 0.9rem 1.6rem;
+      border-bottom: 1px solid var(--sand);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .gh-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .gh-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--warm-dark);
+    }
+
+    .gh-members {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* NUDGE */
+    .nudge {
+      margin: 0.75rem 1.6rem 0;
+      background: #F5EFE6;
+      border: 1px solid var(--sand);
+      border-radius: 13px;
+      padding: 0.65rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+      animation: fadeDown 0.35s ease;
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .nudge-icon {
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .nudge-text {
+      font-size: 0.8rem;
+      color: var(--mid);
+      flex: 1;
+      line-height: 1.45;
+    }
+
+    .nudge-text strong {
+      color: var(--warm-dark);
+      font-weight: 500;
+    }
+
+    .nudge-x {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 2px 5px;
+      border-radius: 5px;
+      flex-shrink: 0;
+      transition: color 0.15s;
+    }
+
+    .nudge-x:hover {
+      color: var(--warm-dark);
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      padding: 0 1.6rem;
+      border-bottom: 1px solid var(--sand);
+      flex-shrink: 0;
+    }
+
+    .tab {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.7rem 1rem;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+      margin-bottom: -1px;
+    }
+
+    .tab.active {
+      color: var(--terracotta);
+      border-bottom-color: var(--terracotta);
+      font-weight: 500;
+    }
+
+    .tab:hover:not(.active) {
+      color: var(--warm-dark);
+    }
+
+    /* PANELS */
+    .panel {
+      display: none;
+      flex: 1;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    .panel.active {
+      display: flex;
+    }
+
+    /* MESSAGES */
+    .msgs {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .msgs::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .msgs::-webkit-scrollbar-thumb {
+      background: var(--sand);
+      border-radius: 3px;
+    }
+
+    .date-sep {
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      position: relative;
+    }
+
+    .date-sep::before,
+    .date-sep::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 36%;
+      height: 1px;
+      background: var(--sand);
+    }
+
+    .date-sep::before {
+      left: 0;
+    }
+
+    .date-sep::after {
+      right: 0;
+    }
+
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 7px;
+    }
+
+    .msg-row.me {
+      flex-direction: row-reverse;
+    }
+
+    .msg-av {
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.62rem;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .msg-av.ghost {
+      visibility: hidden;
+    }
+
+    .msg-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      max-width: 60%;
+    }
+
+    .msg-row.me .msg-col {
+      align-items: flex-end;
+    }
+
+    .msg-sender {
+      font-size: 0.68rem;
+      color: var(--muted);
+      padding: 0 3px;
+    }
+
+    .bubble {
+      padding: 0.55rem 0.85rem;
+      border-radius: 15px;
+      font-size: 0.855rem;
+      line-height: 1.55;
+      color: var(--warm-dark);
+      background: var(--linen);
+      border: 1px solid var(--sand);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-row.me .bubble {
+      background: var(--terracotta);
+      color: var(--white);
+      border-color: var(--terracotta);
+      border-bottom-left-radius: 15px;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-time {
+      font-size: 0.63rem;
+      color: var(--muted);
+      padding: 0 3px;
+    }
+
+    /* INPUT */
+    .input-bar {
+      padding: 0.85rem 1.6rem 1.1rem;
+      border-top: 1px solid var(--sand);
+      display: flex;
+      gap: 9px;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    .input-wrap {
+      flex: 1;
+      background: var(--linen);
+      border: 1px solid var(--sand);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0.5rem 0.7rem 0.5rem 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--clay);
+    }
+
+    .msg-input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      font-family: var(--font-body);
+      font-size: 0.855rem;
+      color: var(--warm-dark);
+      resize: none;
+      line-height: 1.5;
+      max-height: 90px;
+    }
+
+    .msg-input::placeholder {
+      color: var(--muted);
+    }
+
+    .attach-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding: 1px;
+      transition: color 0.15s;
+      flex-shrink: 0;
+    }
+
+    .attach-btn:hover {
+      color: var(--terracotta);
+    }
+
+    .send-btn {
+      width: 38px;
+      height: 38px;
+      background: var(--terracotta);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--white);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.15s;
+      flex-shrink: 0;
+    }
+
+    .send-btn:hover {
+      background: var(--warm-dark);
+      transform: scale(1.06);
+    }
+
+    /* MEMORIES */
+    .memories {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.4rem 1.6rem;
+    }
+
+    .memories::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .memories::-webkit-scrollbar-thumb {
+      background: var(--sand);
+      border-radius: 3px;
+    }
+
+    .mem-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.1rem;
+    }
+
+    .mem-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--warm-dark);
+    }
+
+    .mem-add {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--terracotta);
+      background: rgba(184, 115, 85, 0.08);
+      border: 1px solid rgba(184, 115, 85, 0.22);
+      border-radius: 100px;
+      padding: 0.32rem 0.85rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .mem-add:hover {
+      background: rgba(184, 115, 85, 0.15);
+    }
+
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+    }
+
+    .mem-card {
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid var(--sand);
+      background: var(--linen);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .mem-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(61, 43, 31, 0.09);
+    }
+
+    .mem-img {
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+    }
+
+    .mem-info {
+      padding: 0.55rem 0.7rem;
+    }
+
+    .mem-caption {
+      font-size: 0.76rem;
+      color: var(--warm-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 1px;
+    }
+
+    .mem-meta {
+      font-size: 0.66rem;
+      color: var(--muted);
+    }
+
+    .mem-card.new {
+      border: 1px dashed var(--clay);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      aspect-ratio: 1;
+      border-radius: 13px;
+      cursor: pointer;
+    }
+
+    .mem-card.new:hover {
+      background: var(--linen);
+      transform: none;
+      box-shadow: none;
+    }
+
+    .mem-card.new .new-plus {
+      font-size: 1.4rem;
+      color: var(--clay);
+    }
+
+    .mem-card.new .new-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* EMPTY */
+    .empty {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 3rem;
+      text-align: center;
+    }
+
+    .empty-icon {
+      font-size: 2.4rem;
+      opacity: 0.45;
+      margin-bottom: 0.4rem;
+    }
+
+    .empty-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--mid);
+    }
+
+    .empty-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      max-width: 240px;
+      line-height: 1.65;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">To<span>Gather</span></div>
+        <div class="user-row">
+          <div class="user-avatar">AL</div>
+          <div>
+            <div class="user-name">Alex</div>
+            <div class="user-sub">Your circles</div>
+          </div>
+          <button class="settings-btn" title="Settings">⚙</button>
+        </div>
+      </div>
+      <div class="section-label">My groups</div>
+      <div class="groups-list" id="groupsList"></div>
+      <button class="add-btn" onclick="addGroup()">
+        <div class="add-icon">+</div>
+        New group
+      </button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- Empty state -->
+      <div class="empty" id="emptyState">
+        <div class="empty-icon">🌿</div>
+        <div class="empty-title">Choose a circle to begin</div>
+        <div class="empty-sub">Select a group from the sidebar to see your messages and memories.</div>
+      </div>
+
+      <!-- Group view (hidden until group selected) -->
+      <div id="groupView" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
+
+        <div class="group-header">
+          <div class="gh-avatar" id="ghAvatar"></div>
+          <div>
+            <div class="gh-name" id="ghName"></div>
+            <div class="gh-members" id="ghMembers"></div>
+          </div>
+        </div>
+
+        <div class="nudge" id="nudge">
+          <span class="nudge-icon">✦</span>
+          <span class="nudge-text" id="nudgeText"></span>
+          <button class="nudge-x" onclick="document.getElementById('nudge').style.display='none'">✕</button>
+        </div>
+
+        <div class="tabs" style="margin-top:0.6rem;">
+          <button class="tab active" onclick="switchTab('messages',this)">Messages</button>
+          <button class="tab" onclick="switchTab('memories',this)">Memories</button>
+        </div>
+
+        <!-- Messages -->
+        <div class="panel active" id="panel-messages">
+          <div class="msgs" id="msgsArea"></div>
+          <div class="input-bar">
+            <div class="input-wrap">
+              <textarea class="msg-input" id="msgInput" rows="1" placeholder="Say something warm…"
+                onkeydown="onKey(event)" oninput="resize(this)"></textarea>
+              <button class="attach-btn" title="Attach">📎</button>
+            </div>
+            <button class="send-btn" onclick="send()">➤</button>
+          </div>
+        </div>
+
+        <!-- Memories -->
+        <div class="panel" id="panel-memories">
+          <div class="memories">
+            <div class="mem-header">
+              <div class="mem-title">Shared memories</div>
+              <button class="mem-add">+ Add memory</button>
+            </div>
+            <div class="mem-grid" id="memGrid"></div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const GROUPS = [
+      {
+        id: 1, name: 'Family', emoji: '🏡', bg: '#F5EFE6',
+        members: 'Mum, Dad, Sarah, Jake',
+        nudge: "Mum's birthday is in 5 days — maybe plan something together?",
+        messages: [
+          { sender: 'Mum', init: 'M', bg: '#F0D9C8', fg: '#8B5A3A', text: "Hope everyone has a lovely week! 🌻", time: '9:02 am', date: 'Yesterday', me: false },
+          { sender: 'Dad', init: 'D', bg: '#D4E0D2', fg: '#3A6B44', text: "Agreed. Anyone free Saturday for a roast?", time: '9:15 am', date: 'Yesterday', me: false },
+          { sender: 'Sarah', init: 'S', bg: '#E8D0CC', fg: '#7A3A55', text: "I can make it! What time are you thinking?", time: '10:30 am', date: 'Yesterday', me: false },
+          { sender: 'You', init: 'AL', bg: '#B87355', fg: '#fff', text: "Count me in. I'll bring dessert 🍮", time: '10:45 am', date: 'Yesterday', me: true },
+          { sender: 'Mum', init: 'M', bg: '#F0D9C8', fg: '#8B5A3A', text: "Wonderful! Let's say 1pm. So happy we're all getting together.", time: '11:00 am', date: 'Yesterday', me: false },
+          { sender: 'Dad', init: 'D', bg: '#D4E0D2', fg: '#3A6B44', text: "Perfect. See you all then!", time: '8:10 am', date: 'Today', me: false },
+        ],
+        memories: [
+          { emoji: '🌅', bg: '#FFF0E0', caption: 'Sunrise hike', meta: 'Jake · 2 days ago' },
+          { emoji: '🎂', bg: '#FFE8F0', caption: "Dad's birthday", meta: 'Mum · 3 weeks ago' },
+          { emoji: '🏖', bg: '#E0F0FF', caption: 'Summer holiday', meta: 'Sarah · 2 months ago' },
+          { emoji: '🍂', bg: '#FFF4E0', caption: 'Autumn walk', meta: 'You · 3 months ago' },
+          { emoji: '🎄', bg: '#E8FFE8', caption: 'Christmas 2024', meta: 'Mum · 4 months ago' },
+        ]
+      },
+      {
+        id: 2, name: 'College Crew', emoji: '🎓', bg: '#E8EEF5',
+        members: 'Priya, Marcus, Jess, Tom',
+        nudge: "The college crew hasn't gathered in a while — time to plan something?",
+        messages: [
+          { sender: 'Priya', init: 'P', bg: '#E8D5F0', fg: '#6B3A80', text: "Did anyone catch the game last night?! 😱", time: '8:00 pm', date: 'Monday', me: false },
+          { sender: 'Marcus', init: 'M', bg: '#D5E8F0', fg: '#1A5C80', text: "What a match. I nearly fell off my sofa.", time: '8:05 pm', date: 'Monday', me: false },
+          { sender: 'You', init: 'AL', bg: '#B87355', fg: '#fff', text: "I missed it — someone tell me everything 😭", time: '8:20 pm', date: 'Monday', me: true },
+          { sender: 'Jess', init: 'J', bg: '#F0E8D5', fg: '#805A1A', text: "You need to watch the replay asap. Incredible.", time: '8:22 pm', date: 'Monday', me: false },
+          { sender: 'Tom', init: 'T', bg: '#D5F0E8', fg: '#1A8060', text: "We should all watch the next one together. It's been ages!", time: '8:30 pm', date: 'Monday', me: false },
+          { sender: 'You', init: 'AL', bg: '#B87355', fg: '#fff', text: "Yes! Let's make it happen. I've really missed you all.", time: '8:32 pm', date: 'Monday', me: true },
+        ],
+        memories: [
+          { emoji: '🎉', bg: '#FFF0F8', caption: 'Graduation day!', meta: 'Priya · 2 years ago' },
+          { emoji: '🍕', bg: '#FFF8E0', caption: 'Late night study fuel', meta: 'Marcus · 2 years ago' },
+          { emoji: '🏕', bg: '#E8FFF0', caption: 'End of year trip', meta: 'Jess · 3 years ago' },
+        ]
+      },
+      {
+        id: 3, name: 'Neighbours', emoji: '🌻', bg: '#EAF3DE',
+        members: 'Karen, Phil, Anya',
+        nudge: "It's been a quiet few weeks — perhaps a catch-up is overdue?",
+        messages: [
+          { sender: 'Karen', init: 'K', bg: '#F0F0D5', fg: '#6B6B1A', text: "Just a reminder — block BBQ is on Sunday!", time: '3:00 pm', date: 'Wednesday', me: false },
+          { sender: 'Phil', init: 'P', bg: '#D5EBD5', fg: '#1A6B3A', text: "Brilliant! We'll bring the potato salad.", time: '3:15 pm', date: 'Wednesday', me: false },
+          { sender: 'You', init: 'AL', bg: '#B87355', fg: '#fff', text: "We'll be there! Can I bring anything?", time: '3:40 pm', date: 'Wednesday', me: true },
+          { sender: 'Karen', init: 'K', bg: '#F0F0D5', fg: '#6B6B1A', text: "Just yourselves — and maybe a pudding if you fancy 😊", time: '3:45 pm', date: 'Wednesday', me: false },
+        ],
+        memories: [
+          { emoji: '🌸', bg: '#FFF0F8', caption: 'Spring street fair', meta: 'Anya · 1 month ago' },
+          { emoji: '🎆', bg: '#F0F0FF', caption: 'Bonfire night', meta: 'Phil · 5 months ago' },
+        ]
+      },
+    ];
+
+    let activeId = null;
+    let renamingId = null;
+
+    function renderSidebar() {
+      const list = document.getElementById('groupsList');
+      list.innerHTML = '';
+      GROUPS.forEach(g => {
+        const el = document.createElement('div');
+        el.className = 'group-item' + (g.id === activeId ? ' active' : '');
+        el.onclick = () => { if (renamingId === null) selectGroup(g.id); };
+
+        const nameEl = renamingId === g.id
+          ? `<input class="group-name-input" id="ri_${g.id}" value="${g.name}"
+           onclick="event.stopPropagation()"
+           onblur="finishRename(${g.id})"
+           onkeydown="renameKey(event,${g.id})" />`
+          : `<span class="group-name">${g.name}</span>`;
+
+        el.innerHTML = `
+      <div class="group-avatar" style="background:${g.bg};">${g.emoji}</div>
+      <div class="group-info">
+        <div class="group-name-row">
+          ${nameEl}
+          <button class="rename-btn" onclick="startRename(event,${g.id})" title="Rename">✎</button>
+        </div>
+      </div>`;
+        list.appendChild(el);
+
+        if (renamingId === g.id) {
+          setTimeout(() => { const i = document.getElementById(`ri_${g.id}`); if (i) { i.focus(); i.select(); } }, 10);
+        }
+      });
+    }
+
+    function selectGroup(id) {
+      activeId = id;
+      const g = GROUPS.find(x => x.id === id);
+      renderSidebar();
+
+      document.getElementById('emptyState').style.display = 'none';
+      const gv = document.getElementById('groupView');
+      gv.style.display = 'flex';
+
+      const av = document.getElementById('ghAvatar');
+      av.style.cssText = `background:${g.bg}; width:40px; height:40px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:1.15rem;`;
+      av.textContent = g.emoji;
+      document.getElementById('ghName').textContent = g.name;
+      document.getElementById('ghMembers').textContent = g.members;
+      document.getElementById('nudgeText').innerHTML = `<strong>A gentle reminder:</strong> ${g.nudge}`;
+      document.getElementById('nudge').style.display = 'flex';
+
+      renderMsgs(g);
+      renderMems(g);
+
+      // reset tabs
+      document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === 0));
+      document.querySelectorAll('.panel').forEach((p, i) => { p.classList.toggle('active', i === 0); });
+    }
+
+    function renderMsgs(g) {
+      const area = document.getElementById('msgsArea');
+      area.innerHTML = '';
+      let lastDate = null;
+      g.messages.forEach(m => {
+        if (m.date !== lastDate) {
+          const s = document.createElement('div');
+          s.className = 'date-sep'; s.textContent = m.date;
+          area.appendChild(s); lastDate = m.date;
+        }
+        const row = document.createElement('div');
+        row.className = 'msg-row' + (m.me ? ' me' : '');
+        const av = m.me
+          ? `<div class="msg-av ghost"></div>`
+          : `<div class="msg-av" style="background:${m.bg};color:${m.fg};">${m.init}</div>`;
+        row.innerHTML = `${av}
+      <div class="msg-col">
+        ${!m.me ? `<span class="msg-sender">${m.sender}</span>` : ''}
+        <div class="bubble">${m.text}</div>
+        <span class="msg-time">${m.time}</span>
+      </div>`;
+        area.appendChild(row);
+      });
+      area.scrollTop = area.scrollHeight;
+    }
+
+    function renderMems(g) {
+      const grid = document.getElementById('memGrid');
+      grid.innerHTML = '';
+      g.memories.forEach(m => {
+        const c = document.createElement('div');
+        c.className = 'mem-card';
+        c.innerHTML = `<div class="mem-img" style="background:${m.bg};">${m.emoji}</div>
+      <div class="mem-info">
+        <div class="mem-caption">${m.caption}</div>
+        <div class="mem-meta">${m.meta}</div>
+      </div>`;
+        grid.appendChild(c);
+      });
+      const add = document.createElement('div');
+      add.className = 'mem-card new';
+      add.innerHTML = `<span class="new-plus">+</span><span class="new-label">Add memory</span>`;
+      grid.appendChild(add);
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + name).classList.add('active');
+    }
+
+    function send() {
+      const inp = document.getElementById('msgInput');
+      const text = inp.value.trim();
+      if (!text || !activeId) return;
+      const g = GROUPS.find(x => x.id === activeId);
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      g.messages.push({ sender: 'You', init: 'AL', bg: '#B87355', fg: '#fff', text, time, date: 'Today', me: true });
+      inp.value = ''; inp.style.height = 'auto';
+      renderMsgs(g);
+    }
+
+    function onKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }
+    function resize(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 90) + 'px'; }
+
+    function startRename(e, id) { e.stopPropagation(); renamingId = id; renderSidebar(); }
+    function finishRename(id) {
+      const inp = document.getElementById(`ri_${id}`);
+      if (!inp) return;
+      const val = inp.value.trim();
+      if (val) {
+        GROUPS.find(x => x.id === id).name = val;
+        if (activeId === id) document.getElementById('ghName').textContent = val;
+      }
+      renamingId = null; renderSidebar();
+    }
+    function renameKey(e, id) {
+      if (e.key === 'Enter') { e.preventDefault(); finishRename(id); }
+      if (e.key === 'Escape') { renamingId = null; renderSidebar(); }
+    }
+
+    function addGroup() {
+      const id = Date.now();
+      GROUPS.push({
+        id, name: 'New group', emoji: '✦', bg: '#F2E8ED', members: 'Just you for now',
+        nudge: 'Add some people to this circle to get started!', messages: [], memories: []
+      });
+      renamingId = id;
+      renderSidebar();
+    }
+
+    renderSidebar();
+  </script>
+</body>
+
+</html>
